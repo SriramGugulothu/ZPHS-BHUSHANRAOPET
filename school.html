@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZPHS Alumni Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+
+        tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mobile-card {
+            display: none;
+        }
+
+        .education-details,
+        .work-details {
+            max-width: 300px;
+            line-height: 1.6;
+        }
+
+        .mobile-number {
+            font-weight: 500;
+            color: #667eea;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header p {
+                font-size: 0.9em;
+            }
+
+            .table-wrapper {
+                padding: 10px;
+            }
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                margin-bottom: 20px;
+                border: 2px solid #e0e0e0;
+                border-radius: 10px;
+                padding: 15px;
+                background: #f9f9f9;
+            }
+
+            td {
+                border: none;
+                padding: 10px 0;
+                position: relative;
+                padding-left: 50%;
+            }
+
+            td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: 600;
+                color: #667eea;
+            }
+
+            .education-details,
+            .work-details {
+                max-width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .table-wrapper {
+                padding: 5px;
+            }
+
+            td {
+                padding-left: 0;
+                padding-top: 25px;
+            }
+
+            td:before {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            header {
+                background: #667eea;
+            }
+
+            tbody tr:hover {
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏫 ZPHS Alumni Directory</h1>
+            <p>Connecting Past and Present Students</p>
+        </header>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Education Details</th>
+                        <th>Work Details</th>
+                        <th>Mobile Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Full Name">Dr. Rajesh Kumar</td>
+                        <td data-label="Education Details" class="education-details">
+                            M.Sc. Physics (IIT Delhi)<br>
+                            Ph.D. in Physics (IISc Bangalore)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Professor of Physics<br>
+                            Indian Institute of Technology, Mumbai
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43210</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Priya Sharma</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.Tech Computer Science (NIT Warangal)<br>
+                            M.Tech Software Engineering (IIIT Hyderabad)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Senior Software Engineer<br>
+                            Google India, Bangalore
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43211</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Amit Patel</td>
+                        <td data-label="Education Details" class="education-details">
+                            MBBS (AIIMS Delhi)<br>
+                            MD in Cardiology (PGI Chandigarh)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Cardiologist<br>
+                            Apollo Hospitals, Hyderabad
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43212</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Sneha Reddy</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.Com (Osmania University)<br>
+                            MBA Finance (IIM Ahmedabad)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Investment Banker<br>
+                            Goldman Sachs, Mumbai
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43213</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Vikram Singh</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.E. Mechanical (BITS Pilani)<br>
+                            M.S. Mechanical Engineering (Stanford University)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Design Engineer<br>
+                            Tesla Inc., California, USA
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+1 (555) 123-4567</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Anjali Mehta</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.A. English Literature (Delhi University)<br>
+                            M.A. Journalism (Jamia Millia Islamia)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Senior Journalist<br>
+                            The Times of India, New Delhi
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43214</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Rahul Verma</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.Tech Civil Engineering (IIT Kanpur)<br>
+                            M.Tech Structural Engineering (IIT Madras)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Structural Engineer<br>
+                            L&T Construction, Chennai
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43215</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Full Name">Kavita Nair</td>
+                        <td data-label="Education Details" class="education-details">
+                            B.Sc. Chemistry (University of Hyderabad)<br>
+                            Ph.D. Organic Chemistry (IISc Bangalore)
+                        </td>
+                        <td data-label="Work Details" class="work-details">
+                            Research Scientist<br>
+                            CSIR-National Chemical Laboratory, Pune
+                        </td>
+                        <td data-label="Mobile Number" class="mobile-number">+91 98765 43216</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
